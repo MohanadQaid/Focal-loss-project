@@ -20,5 +20,11 @@ venv/
 *.pth
 *.pt
 
+# Include the three baseline checkpoints
+!checkpoints/
+!checkpoints/nb1_seed_42.pt
+!checkpoints/nb1_seed_123.pt
+!checkpoints/nb1_seed_456.pt
+
 # Sensitive information
-.env
+.env 

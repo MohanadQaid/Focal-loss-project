@@ -41,19 +41,21 @@ making the classification task potentially more challenging.
 
 ### Dataset Distribution
 
-| Dataset | Deer | Horse | Total |
-|---------|------|-------|-------|
-| Training | 4000 | 400 | 4400 |
-| Validation | 1000 | 1000 | 2000 |
-| Testing | 1000 | 1000 | 2000 |
 
-The training dataset has a 10:1 class imbalance.
+| Split | Deer | Horse | Total | Class Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| Training | 4,000 | 400 | 4,400 | 10:1 |
+| Validation | 1,000 | 100 | 1,100 | 10:1 |
+| Test | 1,000 | 1,000 | 2,000 | 1:1 |
 
-- Deer is the majority class.
-- Horse is the minority class.
-- Validation and testing datasets remain balanced.
-- The dataset selection seed is 2026.
-- The official CIFAR-10 test set is kept separate from training and validation.
+Both the training and validation datasets have a 10:1 class imbalance. Validation is taken from the original training portion, while testing uses the official CIFAR-10 test portion.
+
+Following formative feedback, the validation dataset was changed to match the training class distribution, ensuring that hyperparameter selection is performed under imbalanced conditions.
+
+The validation and test datasets remain clean across all label-noise experiments.
+
+The original split selection seed and the validation subsampling seed are both 2026.
+
 
 ### Label Noise
 
@@ -246,6 +248,11 @@ a pilot experiment before running the main experiments.
 | Gamma Values | 0, 1, 2, 4 |
 | Noise Levels | 0%, 2%, 5% |
 | Primary Metric | Minority-Class F1-score |
+| Training class ratio | 10:1 |
+| Validation class ratio | 10:1 |
+| Test class ratio | 1:1 |
+| Hyperparameter selection | Final validation Horse F1 |
+| Tuning seed | 2026 |
 
 These settings are proposed starting points and are subject to
 group discussion and validation-based hyperparameter tuning.
@@ -574,7 +581,7 @@ Internal deadlines can be adjusted following group discussions.
 - [x] Create GitHub repository
 - [x] Push dataset preparation scripts
 - [ ] Confirm all members have repository access
-- [ ] Finalise work allocation
+- [x] Finalise work allocation
 - [ ] Finalise challenge statement
 - [ ] Establish research hypotheses
 

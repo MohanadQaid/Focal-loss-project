@@ -11,7 +11,7 @@ output_folder = os.path.join(project_folder, "deer_horse_data")
 os.makedirs(output_folder, exist_ok=True)
 
 
-#load a CIFAR-10 batch
+# Load a CIFAR-10 batch
 def load_batch(file_name):
     file_path = os.path.join(data_folder, file_name)
 
@@ -52,7 +52,7 @@ random.shuffle(deer_indices)
 random.shuffle(horse_indices)
 
 
-# Select 1000 deer and 1000 horse for validation
+# Select the original balanced validation dataset
 validation_indices = np.concatenate((
     deer_indices[:1000],
     horse_indices[:1000]
@@ -67,6 +67,39 @@ training_indices = np.concatenate((
 
 random.shuffle(training_indices)
 random.shuffle(validation_indices)
+
+
+# Reduce the shuffled validation dataset to a 10:1 ratio
+VALIDATION_SEED = 2026
+val_rng = np.random.default_rng(VALIDATION_SEED)
+
+validation_labels = train_labels[validation_indices]
+
+deer_positions = np.flatnonzero(validation_labels == 4)
+horse_positions = np.flatnonzero(validation_labels == 7)
+
+selected_horses = val_rng.choice(
+    horse_positions,
+    size=100,
+    replace=False
+)
+
+selected_positions = np.sort(
+    np.concatenate([deer_positions, selected_horses])
+)
+
+validation_indices = validation_indices[selected_positions]
+
+
+# Verify the new validation distribution
+assert np.sum(train_labels[validation_indices] == 4) == 1000
+assert np.sum(train_labels[validation_indices] == 7) == 100
+
+
+# Verify that training and validation do not overlap
+assert len(np.intersect1d(
+    training_indices, validation_indices
+)) == 0
 
 
 # Select deer and horse from the official test set
@@ -108,7 +141,8 @@ np.savez_compressed(
     train_indices=training_indices,
     validation_indices=validation_indices,
     test_indices=testing_indices,
-    selection_seed=np.array(2026)
+    selection_seed=np.array(2026),
+    validation_selection_seed=np.array(VALIDATION_SEED)
 )
 
-print("Finished! Files saved in deer_horse_data")
+print("Finished! Files saved in:", output_folder)
