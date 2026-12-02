@@ -574,7 +574,7 @@ Internal deadlines can be adjusted following group discussions.
 - [x] Create GitHub repository
 - [x] Push dataset preparation scripts
 - [ ] Confirm all members have repository access
-- [ ] Finalise work allocation
+- [x] Finalise work allocation
 - [ ] Finalise challenge statement
 - [ ] Establish research hypotheses
 
