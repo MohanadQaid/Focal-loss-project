@@ -132,9 +132,12 @@ Wrong labels (2%): 88
 Wrong labels (5%): 220
 ```
 
-The original and generated datasets are excluded from GitHub because
-of their size. Each member can generate the same datasets locally
-using the provided scripts.
+
+The original CIFAR-10 files should not be uploaded to GitHub.
+Some prepared dataset files are already tracked in the repository.
+
+All datasets can be reproduced locally using the provided scripts.
+Members should avoid committing unnecessary large or duplicate files.
 
 ---
 
@@ -585,17 +588,25 @@ Internal deadlines can be adjusted following group discussions.
 - [ ] Finalise challenge statement
 - [ ] Establish research hypotheses
 
+
 ### NB1 - Baseline
 
-- [ ] Implement CNN architecture
-- [ ] Implement PyTorch data loader
-- [ ] Implement training function
-- [ ] Implement evaluation function
-- [ ] Implement class-weighted Cross-Entropy
-- [ ] Perform hyperparameter tuning
-- [ ] Train using three random seeds
-- [ ] Save baseline results
-- [ ] Analyse baseline performance
+- [x] Implement CNN architecture
+- [x] Implement PyTorch data loader
+- [x] Implement training function
+- [x] Implement evaluation function
+- [x] Implement class-weighted Cross-Entropy
+- [x] Perform hyperparameter tuning
+- [x] Train using three random seeds
+- [x] Save baseline results
+- [x] Analyse baseline performance
+- [x] Revise validation methodology following formative feedback
+- [x] Verify exact dataset reproducibility
+- [x] Repeat hyperparameter tuning and baseline training
+- [x] Implement and verify QUICK mode locally
+- [x] Review and merge NB1 into main
+- [ ] Verify NB1 in the university's dl2026 environment
+
 
 ### NB2 - Experiments
 
@@ -668,3 +679,152 @@ Every group member must speak in the video.
 The Gradescope submission limit is 100 MB.
 
 The final video is submitted separately through Minerva.
+
+
+---
+
+## 15. Formative Feedback and Project Updates
+
+### 15.1. Feedback Meeting - 2 December 2026
+
+Following the formative feedback meeting, the lecturer recommended
+using an imbalanced validation dataset rather than a balanced one.
+
+The validation distribution has therefore been changed to match
+the training distribution, allowing hyperparameter selection
+under imbalanced conditions.
+
+| Dataset | Previous Ratio | Updated Ratio |
+|---------|---------------|---------------|
+| Training | 10:1 | 10:1 |
+| Validation | 1:1 | 10:1 |
+| Test | 1:1 | 1:1 |
+
+The validation dataset now contains 1000 deer and 100 horse images.
+
+The training, test and noisy training datasets remain unchanged.
+
+Exact dataset reproducibility has been verified by comparing
+all generated images, labels and original indices.
+
+### 15.2. Actions Completed Following Feedback
+
+- Updated the validation dataset.
+- Updated the dataset preparation script.
+- Verified dataset integrity and reproducibility.
+- Repeated baseline hyperparameter tuning.
+- Retrained all three baseline models.
+- Regenerated model checkpoints and experimental results.
+- Updated NB1 documentation and learning curves.
+- Verified QUICK mode locally.
+- Reviewed and merged NB1 into main through Pull Request #1.
+
+### 15.3. Final NB1 Baseline Results
+
+The revised weighted Cross-Entropy baseline uses the following
+experimental configuration:
+
+| Parameter | Value |
+|-----------|-------|
+| Model | DeerHorseCNN |
+| Loss Function | Weighted Cross-Entropy |
+| Optimiser | Adam |
+| Selected Learning Rate | 0.001 |
+| Batch Size | 64 |
+| Epochs | 30 |
+| Random Seeds | 42, 123, 456 |
+| Deer Class Weight | 0.55 |
+| Horse Class Weight | 5.50 |
+| Label Noise | 0% |
+
+#### Hyperparameter Tuning Results
+
+| Learning Rate | Validation Horse F1 |
+|---------------|--------------------:|
+| 0.0001 | 0.4615 |
+| 0.001 | 0.5864 |
+| 0.01 | 0.0000 |
+
+The learning rate of 0.001 was selected because it achieved
+the highest final validation Horse F1-score.
+
+#### Final Test Results
+
+| Metric | Mean ± Sample Standard Deviation |
+|--------|----------------------------------|
+| Accuracy | 0.7660 ± 0.0015 |
+| Balanced Accuracy | 0.7660 ± 0.0015 |
+| Horse Precision | 0.9505 ± 0.0109 |
+| Horse Recall | 0.5613 ± 0.0057 |
+| Horse F1 | **0.7058 ± 0.0022** |
+
+These results replace the previous NB1 baseline results and
+must be used for comparison in NB2 and NB3.
+
+### 15.4. Important Instructions for All Group Members
+
+All members must update their branches with the latest changes
+from main before continuing their experiments.
+
+Members should commit or safely save their existing work before
+merging the latest changes.
+
+From your own working branch:
+
+```bash
+git fetch origin
+git merge origin/main
+```
+
+If merge conflicts occur, resolve them carefully before continuing.
+
+Verify that the validation dataset contains 1000 deer and
+100 horse images.
+
+If necessary, regenerate the datasets:
+
+```bash
+python prepare_deer_horse.py
+python create_noisy_datasets.py
+python check_noise.py
+```
+
+Any experiments performed using the previous balanced validation
+dataset must be repeated, including hyperparameter tuning.
+
+### 15.5. Instructions for Members 3 and 4 - NB2
+
+- Use the updated imbalanced validation dataset.
+- Reuse the shared CNN architecture.
+- Reuse the shared preprocessing and evaluation functions.
+- Maintain the same class weights.
+- Maintain the same training seeds and epoch budget.
+- Tune the learning rate independently for each experimental condition.
+- Select the learning rate using final validation Horse F1.
+- Do not use the test dataset for hyperparameter selection.
+- Use the revised NB1 baseline for comparison.
+- Report mean and sample standard deviation across three seeds.
+- Discuss overfitting and other limitations where appropriate.
+
+Do not automatically use the NB1 learning rate of 0.001 for
+every Focal Loss experiment. Each condition must undergo fair
+validation-based hyperparameter tuning.
+
+### 15.6. Instructions for Member 5 - NB3
+
+- Update the dataset distribution explanations.
+- Use the revised NB1 baseline results.
+- Explain why the validation methodology was changed.
+- Use the final NB2 experimental results when available.
+- Ensure the educational notebook reflects the final methodology.
+
+### 15.7. Current Status
+
+NB1 has been completed, reviewed and merged into main.
+
+The current priority is completing the NB2 Focal Loss and
+label-noise experiments using the revised experimental methodology.
+
+Final testing in the university's dl2026 environment is
+still required.
+
