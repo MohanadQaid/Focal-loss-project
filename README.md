@@ -683,9 +683,38 @@ The final video is submitted separately through Minerva.
 
 ---
 
-## 15. Formative Feedback and Project Updates
+## 15. Meetings, Formative Feedback and Project Updates
 
-### 15.1. Feedback Meeting - 2 December 2026
+### 15.1. Meeting 1 - 19 November 2026
+
+- **Date and time:** Thursday 19 November 2026, about 13:00
+- **Attendees:** All members
+- **Chair:** Omar Ali
+- **Scribe:** Abdulrahman Mohamed
+- **Purpose:** Discuss initial candidates for the challenge statement.
+
+Discussion:
+- Some members came to the meeting with ideas already prepared, while others were thought of and discussed during the meeting.
+- Candidates discussed: weight decay vs dropout, double descent, and whether a model still recognises digits when the background colour changes.
+
+Decisions:
+- Choose a question based on material already covered in the module ("going deeper").
+- Agreed a feasibility checklist. The question must:
+  1. test a specific claim grounded in theory;
+  2. be narrow, with one controlled experiment and fair tuning;
+  3. have a measurable answer;
+  4. investigate why the result happens;
+  5. be informative whether the result is positive or negative;
+  6. be feasible with at least 3 seeds, tuning, analysis and a sensitivity check;
+  7. produce a finding that can be explained and taught, with its limits stated.
+- Each member prepares a candidate, checks it against the checklist and understands it fully.
+- Next meeting is online: each member presents their candidate, then the group votes.
+
+Actions:
+- All members: prepare a candidate question.
+- Next meeting: Sunday 22 November, about 14:00, online.
+
+### 15.2. Feedback Meeting - 2 December 2026
 
 Following the formative feedback meeting, the lecturer recommended
 using an imbalanced validation dataset rather than a balanced one.
@@ -707,7 +736,7 @@ The training, test and noisy training datasets remain unchanged.
 Exact dataset reproducibility has been verified by comparing
 all generated images, labels and original indices.
 
-### 15.2. Actions Completed Following Feedback
+### 15.3. Actions Completed Following Feedback
 
 - Updated the validation dataset.
 - Updated the dataset preparation script.
@@ -719,7 +748,7 @@ all generated images, labels and original indices.
 - Verified QUICK mode locally.
 - Reviewed and merged NB1 into main through Pull Request #1.
 
-### 15.3. Final NB1 Baseline Results
+### 15.4. Final NB1 Baseline Results
 
 The revised weighted Cross-Entropy baseline uses the following
 experimental configuration:
@@ -761,7 +790,7 @@ the highest final validation Horse F1-score.
 These results replace the previous NB1 baseline results and
 must be used for comparison in NB2 and NB3.
 
-### 15.4. Important Instructions for All Group Members
+### 15.5. Important Instructions for All Group Members
 
 All members must update their branches with the latest changes
 from main before continuing their experiments.
@@ -792,7 +821,7 @@ python check_noise.py
 Any experiments performed using the previous balanced validation
 dataset must be repeated, including hyperparameter tuning.
 
-### 15.5. Instructions for Members 3 and 4 - NB2
+### 15.6. Instructions for Members 3 and 4 - NB2
 
 - Use the updated imbalanced validation dataset.
 - Reuse the shared CNN architecture.
@@ -810,7 +839,7 @@ Do not automatically use the NB1 learning rate of 0.001 for
 every Focal Loss experiment. Each condition must undergo fair
 validation-based hyperparameter tuning.
 
-### 15.6. Instructions for Member 5 - NB3
+### 15.7. Instructions for Member 5 - NB3
 
 - Update the dataset distribution explanations.
 - Use the revised NB1 baseline results.
@@ -818,7 +847,7 @@ validation-based hyperparameter tuning.
 - Use the final NB2 experimental results when available.
 - Ensure the educational notebook reflects the final methodology.
 
-### 15.7. Current Status
+### 15.8. Current Status
 
 NB1 has been completed, reviewed and merged into main.
 
