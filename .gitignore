@@ -25,6 +25,8 @@ venv/
 !checkpoints/nb1_seed_42.pt
 !checkpoints/nb1_seed_123.pt
 !checkpoints/nb1_seed_456.pt
+# Include the noise-experiment checkpoints
+!checkpoints/nb2_*.pt
 
 # Sensitive information
 .env 

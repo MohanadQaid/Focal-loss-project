@@ -1,0 +1,101 @@
+{
+  "runs": [
+    {
+      "seed": 42,
+      "learning_rate": 0.001,
+      "epochs": 30,
+      "noise_percent": 2,
+      "gamma": 2,
+      "test": {
+        "loss": 1.520303854834042,
+        "accuracy": 0.699,
+        "balanced_accuracy": 0.699,
+        "horse_precision": 0.9422222222222222,
+        "horse_recall": 0.424,
+        "horse_f1": 0.5848275862068966,
+        "confusion_matrix": [
+          [
+            974,
+            26
+          ],
+          [
+            576,
+            424
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 123,
+      "learning_rate": 0.001,
+      "epochs": 30,
+      "noise_percent": 2,
+      "gamma": 2,
+      "test": {
+        "loss": 1.386582022579909,
+        "accuracy": 0.7135,
+        "balanced_accuracy": 0.7135,
+        "horse_precision": 0.9402061855670103,
+        "horse_recall": 0.456,
+        "horse_f1": 0.6141414141414141,
+        "confusion_matrix": [
+          [
+            971,
+            29
+          ],
+          [
+            544,
+            456
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 456,
+      "learning_rate": 0.001,
+      "epochs": 30,
+      "noise_percent": 2,
+      "gamma": 2,
+      "test": {
+        "loss": 1.495387050726824,
+        "accuracy": 0.705,
+        "balanced_accuracy": 0.705,
+        "horse_precision": 0.9535398230088495,
+        "horse_recall": 0.431,
+        "horse_f1": 0.59366391184573,
+        "confusion_matrix": [
+          [
+            979,
+            21
+          ],
+          [
+            569,
+            431
+          ]
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "accuracy": {
+      "mean": 0.7058333333333334,
+      "sample_std": 0.0072858309981315
+    },
+    "balanced_accuracy": {
+      "mean": 0.7058333333333334,
+      "sample_std": 0.0072858309981315
+    },
+    "horse_precision": {
+      "mean": 0.9453227435993607,
+      "sample_std": 0.0071872384449922005
+    },
+    "horse_recall": {
+      "mean": 0.437,
+      "sample_std": 0.016822603841260737
+    },
+    "horse_f1": {
+      "mean": 0.5975443040646802,
+      "sample_std": 0.015037227466301501
+    }
+  }
+}

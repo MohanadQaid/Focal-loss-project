@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "test": {
+    "loss": 0.5064851352497706,
+    "accuracy": 0.7965,
+    "balanced_accuracy": 0.7965,
+    "horse_precision": 0.8276243093922652,
+    "horse_recall": 0.749,
+    "horse_f1": 0.7863517060367454,
+    "confusion_matrix": [
+      [
+        844,
+        156
+      ],
+      [
+        251,
+        749
+      ]
+    ]
+  }
+}

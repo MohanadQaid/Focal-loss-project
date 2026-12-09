@@ -1,0 +1,101 @@
+{
+  "runs": [
+    {
+      "seed": 42,
+      "learning_rate": 0.0001,
+      "epochs": 30,
+      "noise_percent": 5,
+      "gamma": 4,
+      "test": {
+        "loss": 0.0450374181478333,
+        "accuracy": 0.773,
+        "balanced_accuracy": 0.773,
+        "horse_precision": 0.8378712871287128,
+        "horse_recall": 0.677,
+        "horse_f1": 0.7488938053097345,
+        "confusion_matrix": [
+          [
+            869,
+            131
+          ],
+          [
+            323,
+            677
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 123,
+      "learning_rate": 0.0001,
+      "epochs": 30,
+      "noise_percent": 5,
+      "gamma": 4,
+      "test": {
+        "loss": 0.06749944025114245,
+        "accuracy": 0.7485,
+        "balanced_accuracy": 0.7484999999999999,
+        "horse_precision": 0.8692421991084696,
+        "horse_recall": 0.585,
+        "horse_f1": 0.6993424985056784,
+        "confusion_matrix": [
+          [
+            912,
+            88
+          ],
+          [
+            415,
+            585
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 456,
+      "learning_rate": 0.0001,
+      "epochs": 30,
+      "noise_percent": 5,
+      "gamma": 4,
+      "test": {
+        "loss": 0.05728029481748781,
+        "accuracy": 0.7475,
+        "balanced_accuracy": 0.7475,
+        "horse_precision": 0.8790199081163859,
+        "horse_recall": 0.574,
+        "horse_f1": 0.6944948578342408,
+        "confusion_matrix": [
+          [
+            921,
+            79
+          ],
+          [
+            426,
+            574
+          ]
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "accuracy": {
+      "mean": 0.7563333333333334,
+      "sample_std": 0.014442414387259935
+    },
+    "balanced_accuracy": {
+      "mean": 0.7563333333333334,
+      "sample_std": 0.014442414387259966
+    },
+    "horse_precision": {
+      "mean": 0.8620444647845228,
+      "sample_std": 0.021497855401071585
+    },
+    "horse_recall": {
+      "mean": 0.612,
+      "sample_std": 0.05655970296951714
+    },
+    "horse_f1": {
+      "mean": 0.7142437205498845,
+      "sample_std": 0.03010558395743938
+    }
+  }
+}
