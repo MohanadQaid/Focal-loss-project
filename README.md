@@ -89,6 +89,8 @@ git clone https://github.com/MohanadQaid/Focal-loss-project.git
 cd Focal-loss-project
 ```
 
+For normal notebook use, keep the prepared data, results, utilities and checkpoints in their existing relative locations. Run the notebooks from the repository root in the university's `dl2026` environment. Steps 2, 4 and 5 are for regenerating the prepared datasets.
+
 ### Step 2 - Download CIFAR-10
 
 Download the CIFAR-10 Python version from:
@@ -100,10 +102,10 @@ Extract the `cifar-10-batches-py` folder into the project directory.
 ### Step 3 - Install Dependencies
 
 ```bash
-pip install numpy matplotlib torch torchvision scikit-learn jupyter
+pip install numpy matplotlib torch scikit-learn jupyter
 ```
 
-Use the university's dl2026 environment when working on the lab machines.
+Use the university's dl2026 environment when working on the lab machines. The pip command is for setting up a separate local environment.
 
 ### Step 4 - Prepare the Dataset
 
@@ -369,7 +371,7 @@ Responsibilities:
 
 Deliverables:
 
-- NB1_Baseline.ipynb
+- nb1_baseline.ipynb
 - Shared CNN and training functions
 - Baseline experimental results
 - Baseline visualisations
@@ -429,7 +431,7 @@ Responsibilities:
 
 Deliverables:
 
-- NB3_Educational.ipynb
+- nb3_educational.ipynb
 - Educational examples and exercises
 - Theoretical explanations
 - Final reproducibility checks
@@ -497,7 +499,7 @@ evaluation functions before starting their experiments.
 
 ---
 
-## 11. Proposed Project Structure
+## 11. Project Structure
 
 ```text
 Focal-loss-project/
@@ -520,6 +522,7 @@ Focal-loss-project/
 |   |-- data_loader.py
 |   |-- training.py
 |   |-- evaluation.py
+|   |-- tracking.py
 |
 |-- results/
 |-- checkpoints/
@@ -528,15 +531,15 @@ Focal-loss-project/
 |-- create_noisy_datasets.py
 |-- check_noise.py
 |
-|-- NB1_Baseline.ipynb
-|-- NB2_Experiment.ipynb
-|-- NB3_Educational.ipynb
+|-- nb1_baseline.ipynb
+|-- nb2_experiments.ipynb
+|-- nb3_educational.ipynb
 |
-|-- challenge_statement.md
-|-- project_log.md
 |-- README.md
 |-- .gitignore
 ```
+
+The challenge statement and project log are separate submission documents.
 
 The main experimental code and explanations should remain in the
 notebooks, as required by the coursework.
@@ -585,8 +588,8 @@ Internal deadlines can be adjusted following group discussions.
 - [x] Push dataset preparation scripts
 - [ ] Confirm all members have repository access
 - [x] Finalise work allocation
-- [ ] Finalise challenge statement
-- [ ] Establish research hypotheses
+- [x] Finalise challenge statement
+- [x] Establish research hypotheses
 
 
 ### NB1 - Baseline
@@ -610,33 +613,35 @@ Internal deadlines can be adjusted following group discussions.
 
 ### NB2 - Experiments
 
-- [ ] Implement Focal Loss
-- [ ] Verify gamma = 0 equivalence
-- [ ] Perform gamma experiments
-- [ ] Perform hyperparameter tuning
-- [ ] Run 2% label noise experiments
-- [ ] Run 5% label noise experiments
-- [ ] Generate comparison graphs
-- [ ] Analyse experimental results
-- [ ] Discuss limitations
-- [ ] Write conclusions
+- [x] Implement Focal Loss
+- [x] Verify gamma = 0 equivalence
+- [x] Perform gamma experiments
+- [x] Perform hyperparameter tuning
+- [x] Run 2% label noise experiments
+- [x] Run 5% label noise experiments
+- [x] Generate comparison graphs
+- [x] Analyse experimental results
+- [x] Discuss limitations
+- [x] Write conclusions
 
 ### NB3 - Educational Notebook
 
-- [ ] Explain Cross-Entropy
-- [ ] Explain Focal Loss
-- [ ] Explain gamma and class weights
-- [ ] Present experimental findings
-- [ ] Include educational exercises
-- [ ] Complete educational notebook
+- [x] Explain Cross-Entropy
+- [x] Explain Focal Loss
+- [x] Explain gamma and class weights
+- [x] Present experimental findings
+- [x] Include educational exercises
+- [x] Complete educational notebook
 
 ### Final Submission
 
 - [ ] Complete meeting log
 - [ ] Complete AI-use log
-- [ ] Implement QUICK mode
-- [ ] Test all notebooks
-- [ ] Check submission size
+- [x] Implement QUICK mode
+- [x] Test all three notebooks in local CPU QUICK mode from the extracted package
+- [ ] Verify QUICK execution in the university's dl2026 environment
+- [ ] Confirm NB3 full-run expectations and check final ZIP size after adding the project log
+- [x] Check submission size
 - [ ] Record group video
 - [ ] Submit coursework
 
@@ -653,20 +658,26 @@ Each notebook must include:
 QUICK = True
 ```
 
-When QUICK is True, the notebook should load saved results
-or checkpoints and run in under five minutes.
+All three notebooks default to `QUICK = True`. Run from the repository root
+so the relative paths to prepared data, saved results, utilities and
+checkpoints resolve. QUICK uses the saved evidence without training or
+rewriting caches. The Gradescope limit is 150 seconds per notebook on CPU.
+Local CPU runs from the extracted package took 22.33 s for NB1, 34.81 s
+for NB2 and 17.61 s for NB3.
 
-When QUICK is False, the full experiment should run.
-
-The original training code must be included and must correspond
-to the saved experimental results.
+For a full rerun, set `QUICK = False` in NB1 and NB2 explicitly. Run NB1
+in a separate working copy to protect archived results. NB2 uses the
+saved NB1 checkpoints and writes rerun outputs to a new `nb2-full-*`
+directory. NB3 is the educational notebook and currently requires
+`QUICK = True`. It directs readers to NB1 and NB2 for regeneration
+pending clarification of the full-run requirement.
 
 ### Required Submissions
 
 - Final challenge statement.
-- NB1 - Baseline notebook.
-- NB2 - Experimental notebook.
-- NB3 - Educational notebook.
+- `nb1_baseline.ipynb`.
+- `nb2_experiments.ipynb`.
+- `nb3_educational.ipynb`.
 - Required utility code and checkpoints.
 - Project log containing meeting and AI-use logs.
 - Group video lasting 5-8 minutes.
@@ -877,11 +888,7 @@ validation-based hyperparameter tuning.
 
 ### 15.9. Current Status
 
-NB1 has been completed, reviewed and merged into main.
-
-The current priority is completing the NB2 Focal Loss and
-label-noise experiments using the revised experimental methodology.
-
-Final testing in the university's dl2026 environment is
-still required.
-
+The baseline, focal-loss experiments, label-noise analyses and educational
+notebook are complete. All three final notebooks passed local CPU QUICK
+testing. Verification in `dl2026`, clarification of NB3's full-run
+requirement, the final project log and submission remain outstanding.
