@@ -714,7 +714,35 @@ Actions:
 - All members: prepare a candidate question.
 - Next meeting: Sunday 22 November, about 14:00, online.
 
-### 15.2. Feedback Meeting - 2 December 2026
+### 15.2. Meeting 2 – Research Topic Selection
+
+- **Date:** Thursday, 26 November 2026
+- **Location:** Online
+- **Attendees:** All group members
+
+#### 1. Discussion of proposed topics
+
+Each member presented their proposed research topic:
+
+- **Abdulrahman:** Investigating whether experience replay can reduce catastrophic forgetting in neural networks.
+- **Omar:** Investigating the impact of rotation-based data augmentation on model performance and generalisation.
+- **Amine:** Investigating the effectiveness of focal loss compared with standard cross-entropy loss on imbalanced datasets.
+
+The group discussed the advantages, limitations, feasibility and experimental requirements of each proposal.
+
+#### 2. Voting and final decision
+
+A vote was held in which each group member could vote for one proposal but could not vote for their own.
+
+Based on the outcome of the vote, the group agreed to proceed with Amine's proposal on the effectiveness of focal loss on imbalanced datasets.
+
+#### 3. Next steps
+
+- Select an appropriate dataset and model architecture.
+- Establish the experimental methodology and evaluation metrics.
+- Allocate responsibilities among group members.
+
+### 15.3. Feedback Meeting - 2 December 2026
 
 Following the formative feedback meeting, the lecturer recommended
 using an imbalanced validation dataset rather than a balanced one.
@@ -736,7 +764,7 @@ The training, test and noisy training datasets remain unchanged.
 Exact dataset reproducibility has been verified by comparing
 all generated images, labels and original indices.
 
-### 15.3. Actions Completed Following Feedback
+### 15.4. Actions Completed Following Feedback
 
 - Updated the validation dataset.
 - Updated the dataset preparation script.
@@ -748,7 +776,7 @@ all generated images, labels and original indices.
 - Verified QUICK mode locally.
 - Reviewed and merged NB1 into main through Pull Request #1.
 
-### 15.4. Final NB1 Baseline Results
+### 15.5. Final NB1 Baseline Results
 
 The revised weighted Cross-Entropy baseline uses the following
 experimental configuration:
@@ -790,7 +818,7 @@ the highest final validation Horse F1-score.
 These results replace the previous NB1 baseline results and
 must be used for comparison in NB2 and NB3.
 
-### 15.5. Important Instructions for All Group Members
+### 15.6. Important Instructions for All Group Members
 
 All members must update their branches with the latest changes
 from main before continuing their experiments.
@@ -821,7 +849,7 @@ python check_noise.py
 Any experiments performed using the previous balanced validation
 dataset must be repeated, including hyperparameter tuning.
 
-### 15.6. Instructions for Members 3 and 4 - NB2
+### 15.7. Instructions for Members 3 and 4 - NB2
 
 - Use the updated imbalanced validation dataset.
 - Reuse the shared CNN architecture.
@@ -839,7 +867,7 @@ Do not automatically use the NB1 learning rate of 0.001 for
 every Focal Loss experiment. Each condition must undergo fair
 validation-based hyperparameter tuning.
 
-### 15.7. Instructions for Member 5 - NB3
+### 15.8. Instructions for Member 5 - NB3
 
 - Update the dataset distribution explanations.
 - Use the revised NB1 baseline results.
@@ -847,7 +875,7 @@ validation-based hyperparameter tuning.
 - Use the final NB2 experimental results when available.
 - Ensure the educational notebook reflects the final methodology.
 
-### 15.8. Current Status
+### 15.9. Current Status
 
 NB1 has been completed, reviewed and merged into main.
 
